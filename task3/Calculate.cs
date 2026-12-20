@@ -1,18 +1,20 @@
+using System.Numerics;
+
 public static class Calculate
 {
-    public static long Gcd(long x, long y)
+    public static BigInteger Gcd(BigInteger x, BigInteger y)
     {
 
         while(y != 0)
         {
-            long temp = y;
+            BigInteger temp = y;
             y = x % y;
             x = temp;
         }
         return x;
     }
 
-    public static string Lcm(long x, long y)
+    public static string Lcm(BigInteger x, BigInteger y)
     {
         if(x < 1 || y < 1)
             return "NaN";
