@@ -12,4 +12,4 @@ COPY --from=build /app .
 ENV ASPNETCORE_URLS=http://0.0.0.0:10000
 EXPOSE 10000
 
-ENTRYPOINT ["dotnet", "Task3.dll"]
+ENTRYPOINT ["dotnet", "task3.dll"]
