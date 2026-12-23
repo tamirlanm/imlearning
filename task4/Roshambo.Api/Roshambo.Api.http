@@ -1,6 +1,41 @@
 @Roshambo.Api_HostAddress = http://localhost:5272
+### Start round
+POST http://localhost:5272/api/game/start
+Content-Type: application/json
 
-GET {{Roshambo.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+{
+  "moves": ["Rock", "Paper", "Scissors"]
+}
+> {%
+    if(response.status === 200) {
+        const id = response.body.id || response.body.roundId || response.body.Id;
+        client.global.set("roundId", id);
+        client.log("Saved roundId: " + id);
+    }
+%}
 
-###
+### Play round
+POST http://localhost:5272/api/game/play
+Content-Type: application/json
+
+{
+  "roundId": "{{roundId}}",
+  "playerIndex": 1
+}
+
+### Invalid number of moves
+POST http://localhost:5272/api/game/start
+Content-Type: application/json
+
+{
+  "moves": ["Rock", "Paper", "Scissors", "Fire"]
+}
+
+
+### Five moves
+POST http://localhost:5272/api/game/start
+Content-Type: application/json
+
+{
+  "moves": ["Rock", "Paper", "Scissors", "Fire", "Water"]
+}
